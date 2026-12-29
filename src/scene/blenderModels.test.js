@@ -23,7 +23,7 @@ describe('Blender production asset', () => {
     }
   })
 
-  it('contains a distinct, volumetric model for all 20 service slugs', () => {
+  it('contains a distinct, volumetric model for all 21 service slugs', () => {
     const roots = modelFile.scene.children
     expect(roots.map((node) => node.name).sort()).toEqual(services.map((service) => service.slug).sort())
     for (const root of roots) {
@@ -51,6 +51,6 @@ describe('Blender production asset', () => {
     })
     expect(bytes.length).toBeLessThan(700 * 1024)
     expect(triangles).toBeLessThan(50000)
-    expect(primitives).toBeLessThanOrEqual(36)
+    expect(primitives).toBeLessThanOrEqual(38)
   })
 })

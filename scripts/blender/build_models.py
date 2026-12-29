@@ -1,4 +1,4 @@
-"""Build the 20 original navigation sculptures with Blender 5.2+.
+"""Build the 21 original navigation sculptures with Blender 5.2+.
 Run: blender --background --python scripts/blender/build_models.py -- /absolute/repo
 No downloaded assets, textures, or third-party model dependencies.
 """
@@ -60,12 +60,12 @@ def finish(o, mat):
     parts.append(o)
     return o
 
-def box(name, loc, dim, mat, bevel=.065):
+def box(name, loc, dim, mat, bevel=.065, segments=3):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
     o=bpy.context.object; o.name=name; o.dimensions=dim
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if bevel:
-        mod=o.modifiers.new('Crafted edge radius','BEVEL'); mod.width=bevel; mod.segments=3
+        mod=o.modifiers.new('Crafted edge radius','BEVEL'); mod.width=bevel; mod.segments=segments
         mod=o.modifiers.new('Face weighted normals','WEIGHTED_NORMAL')
     return finish(o,mat)
 
@@ -173,7 +173,7 @@ def ide():
     for i,mat in enumerate(['coral','gold','mint']): ball('Status light',(-.46+i*.12,-.30,.33),(.028,.018,.028),mat)
     box('Keyboard deck',(0,-.13,-.56),(1.5,.87,.12),'silver',.055)
     for row in range(3):
-        for col in range(8): box('Keyboard key',(-.48+col*.137,-.43+row*.16,-.49),(.10,.1,.027),'navy',.014)
+        for col in range(8): box('Keyboard key',(-.48+col*.137,-.43+row*.16,-.49),(.10,.1,.027),'navy',.014,1)
 
 
 def cloud():
@@ -337,6 +337,17 @@ def eacm():
     box('Crest stem',(0,-.127,.585),(.055,.025,.10),'navy',.014)
 
 
+def math_workbench():
+    # A slate formula board with a raised porcelain sigma and a brass badge.
+    box('Board frame',(0,0,-.02),(1.16,.30,1.28),'navy',.09)
+    box('Writing surface',(0,-.165,-.02),(.96,.05,1.08),'sky',.04)
+    polygon('Sigma top bar',[(-.32,.40),(.32,.40),(.32,.30),(-.32,.30)],.055,'ivory',y=-.205,bevel=.012)
+    polygon('Sigma upper stroke',[(-.32,.34),(-.02,.34),(.28,-.04),(.15,-.12)],.055,'ivory',y=-.205,bevel=.012)
+    polygon('Sigma lower stroke',[(.28,-.02),(.02,-.40),(-.32,-.40),(-.16,-.10)],.055,'ivory',y=-.205,bevel=.012)
+    box('Board stand',(0,.01,-.67),(1.02,.40,.13),'silver',.045)
+    cylinder('Math crest',(0,-.06,.68),.15,.10,'gold',True)
+
+
 def rank():
     # A compact two-step victory podium crowned by a porcelain trophy cup.
     box('Second place step',(-.28,0,-.27),(.36,.48,.36),'sky',.055)
@@ -345,7 +356,7 @@ def rank():
     tube('Trophy stem',[(.18,0,.34),(.18,0,.13)],.055,'coral')
 
 
-for slug,fn in [('era-passport',passport),('era-ide',ide),('era-cloud',cloud),('era-trust',trust),('era-lottery',lottery),('era-id',identity),('era-clipboard',clipboard),('era-registration',registration),('era-image-host',image_host),('era-forum',forum),('era-git',git),('eacm-rank',rank),('acm-team',acm),('era-team',team),('era-developer',developer),('miaoji-lab',bulb),('era-oj',oj),('qifa-lab',flask),('duya-note',note),('eacm',eacm)]:build(slug,fn)
+for slug,fn in [('era-passport',passport),('era-ide',ide),('era-cloud',cloud),('era-trust',trust),('era-lottery',lottery),('era-id',identity),('era-clipboard',clipboard),('era-registration',registration),('era-image-host',image_host),('era-forum',forum),('era-git',git),('eacm-rank',rank),('acm-team',acm),('era-team',team),('era-developer',developer),('miaoji-lab',bulb),('era-oj',oj),('qifa-lab',flask),('duya-note',note),('eacm',eacm),('math-workbench',math_workbench)]:build(slug,fn)
 
 bpy.ops.object.select_all(action='DESELECT')
 for o in models.values():o.select_set(True)

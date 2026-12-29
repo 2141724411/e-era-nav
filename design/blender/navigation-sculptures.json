@@ -1,5 +1,5 @@
 {
-  "generator": "5.2.1 LTS",
+  "generator": "5.2.6 LTS",
   "models": {
     "era-passport": {
       "triangles": 2740,
@@ -10,7 +10,7 @@
       ]
     },
     "era-ide": {
-      "triangles": 6808,
+      "triangles": 3352,
       "dimensions": [
         1.5,
         0.87,
@@ -159,6 +159,14 @@
         1.16,
         0.447,
         1.475
+      ]
+    },
+    "math-workbench": {
+      "triangles": 1508,
+      "dimensions": [
+        1.16,
+        0.442,
+        1.565
       ]
     }
   }

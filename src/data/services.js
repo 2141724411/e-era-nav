@@ -250,6 +250,16 @@ export const services = [
     tags: ['统一认证', '项目门户'],
     position: [-3.12, 0.75, -4.992],
   },
+  {
+    slug: 'math-workbench',
+    category: 'members',
+    name: '数学工作台',
+    description: '高数、线代与概率论三科一体的数学练习与知识库应用，支持刷题、错题分析与离线使用',
+    url: 'https://math-developer.rth1.xyz/',
+    icon: 'sigma',
+    tags: ['数学', '刷题', '知识库'],
+    position: [-6.864, 0.75, -4.992],
+  },
 ]
 
 export const badgeLabels = {

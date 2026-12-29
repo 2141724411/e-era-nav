@@ -22,19 +22,20 @@ const expectedUrls = {
   'qifa-lab': 'https://www.qifalab.cn/qifalab-v1/',
   'duya-note': 'https://www.duya.website/',
   eacm: 'https://eacm.cn/',
+  'math-workbench': 'https://math-developer.rth1.xyz/',
 }
 
 describe('service catalog', () => {
-  it('preserves all 20 services in four regions', () => {
+  it('preserves all 21 services in four regions', () => {
     expect(categories).toHaveLength(4)
-    expect(services).toHaveLength(20)
+    expect(services).toHaveLength(21)
     expect(
       categories.map((category) => services.filter((service) => service.category === category.slug).length),
-    ).toEqual([2, 6, 6, 6])
+    ).toEqual([3, 6, 6, 6])
   })
 
   it('uses unique stable slugs and HTTPS destinations', () => {
-    expect(new Set(services.map((service) => service.slug)).size).toBe(20)
+    expect(new Set(services.map((service) => service.slug)).size).toBe(21)
     services.forEach((service) => {
       expect(service.url).toMatch(/^https:\/\//)
       expect(service.name).toBeTruthy()
