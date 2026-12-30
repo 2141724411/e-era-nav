@@ -51,6 +51,6 @@ describe('Blender production asset', () => {
     })
     expect(bytes.length).toBeLessThan(700 * 1024)
     expect(triangles).toBeLessThan(50000)
-    expect(primitives).toBeLessThanOrEqual(38)
+    expect(primitives).toBeLessThanOrEqual(37)
   })
 })
