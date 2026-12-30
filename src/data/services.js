@@ -254,7 +254,7 @@ export const services = [
     slug: 'math-workbench',
     category: 'members',
     name: '数学工作台',
-    description: '高数、线代与概率论三科一体的数学练习与知识库应用，支持刷题、错题分析与离线使用',
+    description: '高数、线代、概率论刷题与公式速查，错题收藏、离线可用',
     url: 'https://math-developer.rth1.xyz/',
     icon: 'sigma',
     tags: ['数学', '刷题', '知识库'],
