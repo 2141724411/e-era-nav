@@ -19,12 +19,12 @@
 
 导航卡片 `description` 采用精简版「高数、线代、概率论刷题与公式速查，错题收藏、离线可用」（27 字），与既有条目长度一致（此前最长 28 字），避免破坏卡片布局；完整介绍保留于本文件。
 
-## 安卓安装包（候选包，待真机验收）
+## 安卓安装包 v5.3.0（正式版 · 已通过真机复核）
 
 - 下载页：https://2141724411.github.io/math-workbench/download.html
-- Pages 镜像：https://2141724411.github.io/math-workbench/downloads/math-workbench-v5.0.0-preview7.apk
-- GitHub Release（预发布）：https://github.com/2141724411/math-workbench/releases/download/v5.0.0-preview7-r2/MathWorkbench-V5-preview7.apk
-- 版本：`5.0.0-preview7` / versionCode `40004`，82,011,363 B
-- SHA256：`afd2fb2d260720fd3e34c90b35c435600df12796cc403b928d6c95de44de074e`
+- Pages 镜像：https://2141724411.github.io/math-workbench/downloads/math-workbench-v5.3.0.apk
+- GitHub Release（正式版）：https://github.com/2141724411/math-workbench/releases/download/v5.3.0/MathWorkbench-V5-5.3.0.apk
+- 版本：`5.3.0` / versionCode `40005`，82,011,363 B
+- SHA256：`04b901f68e2e4ed6a63eb53a24805890d3e5634295d8274c31ff0549e108ddd8`
 
-候选包尚未完成真机验收，且签名与旧正式版不同，安装前须先导出备份 → 卸载旧包 → 安装 → 导入备份；请勿作为稳定版宣传或替换稳定版入口。
+已通过真机复核。签名与 v4.0 正式版不同，安装前须先导出备份 → 卸载旧包 → 安装 → 导入备份。
